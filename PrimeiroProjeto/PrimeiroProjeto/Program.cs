@@ -7,68 +7,209 @@ namespace Caixa_Classes {
     internal class Program { // isso aqui serve para deixar algo mais privado para coisas de fora externa nao tenha acesso so os de dentros como classes auxiliares 
 
 
-        static void Main(string[] args) {
+        static void Main(string[] args) { // ponto de entrada
 
-            int total_Lula = 0;
-            int total_Bolsonaro = 0;
-            int total_nulos = 0;
-            int total_brancos = 0;
-            int total_invalidos = 0;
-
-            String vencendor = "LuLa";
-            String vencendor_2 = "Bolsonaro";
 
             for (int i = 1; i <= 10; i++) {
 
-                Console.Write("Digite 0 para nulo | Digite 9 para branco | Digite 1 Bolsonaro | Digite 2 Lula | Qualquer outro invalido !!! = ");
-                int reposta_do_usuario = int.Parse(Console.ReadLine());
+                Console.Write("Digite o tipo do veiculo = ");
+                String tipo_do_veiculo = Console.ReadLine().ToLower(); // vai pegar e transformar em menor
                 Console.WriteLine("");
 
-                if (reposta_do_usuario == 1) {
+                Console.Write("Digite a quantidade de horas estacionadas = ");
+                int horas_estacionadas = int.Parse(Console.ReadLine());
+                Console.WriteLine("");
 
-                    total_Bolsonaro++;
+                Console.Write("Voçe é mensalista  S ou N ? = ");
+                String r_do_usuario = Console.ReadLine().ToLower(); // vai pegar e transformar em menor
+                Console.WriteLine("");
 
-                }else if (reposta_do_usuario == 2) {
 
-                    total_Lula++;
+                if(tipo_do_veiculo.Equals("moto")) {
 
-                }else if (reposta_do_usuario == 9) {
+                    if (r_do_usuario.Equals("s")) {
 
-                    total_brancos++;
+                        if (horas_estacionadas >= 8) {
 
-                }else if (reposta_do_usuario == 0) {
 
-                   total_nulos++;
+                            double valor_total = 3 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.3);
+
+                            Console.WriteLine($"Valor total a pagar moto com 30 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+
+
+
+
+                        }
+                        else {
+
+                            double valor_total = 3 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.2);
+
+                            Console.WriteLine($"Valor total a pagar moto com 20 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+                        }
+
+
+                    }
+                    else {
+
+                        if(horas_estacionadas >= 8) {
+
+                            double valor_total = 3 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.1);
+
+
+                            Console.WriteLine($"Valor total a pagar moto com 10 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+                        }
+                        else {
+
+                            double valor_total = 3 * horas_estacionadas;
+                            Console.WriteLine($"Valor total a pagar moto com 0 % de desconto é = {valor_total.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+                        }
+                    }
 
                 }
-                else {
 
-                    total_invalidos++;
+                if (tipo_do_veiculo.Equals("carro")) {
+
+                    if (r_do_usuario.Equals("s")) {
+
+                        if (horas_estacionadas >= 8) {
+
+
+                            double valor_total = 5 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.3);
+
+                            Console.WriteLine($"Valor total a pagar carro com 30 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+
+
+
+
+                        }
+                        else {
+
+                            double valor_total = 5 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.2);
+
+                            Console.WriteLine($"Valor total a pagar carro é  com 20 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+                        }
+
+
+                    }
+                    else {
+
+                        if (horas_estacionadas >= 8) {
+
+                            double valor_total = 5 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.1);
+
+
+                            Console.WriteLine($"Valor total a pagar  carro com 10 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+                        }
+                        else {
+
+                            double valor_total = 5 * horas_estacionadas;
+                            Console.WriteLine($"Valor total a pagar com 0 % de desconto é = {valor_total.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+                        }
+                    }
+
                 }
-                            
+
+                if (tipo_do_veiculo.Equals("caminhao")) {
+
+                    if (r_do_usuario.Equals("s")) {
+
+                        if (horas_estacionadas >= 8) {
+
+
+                            double valor_total = 10 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.3);
+
+                            Console.WriteLine($"Valor total a pagar caminhao com 30 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+
+
+
+
+                        }
+                        else {
+
+                            double valor_total = 10 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.2);
+
+                            Console.WriteLine($"Valor total a pagar caminhao é  com 20 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+                        }
+
+
+                    }
+                    else {
+
+                        if (horas_estacionadas >= 8) {
+
+                            double valor_total = 10 * horas_estacionadas;
+                            double valor_final = valor_total - (valor_total * 0.1);
+
+
+                            Console.WriteLine($"Valor total a pagar  caminhao com 10 % de desconto é = {valor_final.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+
+                        }
+                        else {
+
+                            double valor_total = 10 * horas_estacionadas;
+                            Console.WriteLine($"Valor total a pagar com 0 % de desconto é = {valor_total.ToString("F2")}");
+                            Console.WriteLine("");
+
+
+                        }
+                    }
+
+                }
+
+
+
             }
-
-            Console.WriteLine($"total de voto Bolsonaro = {total_Bolsonaro}");
-            Console.WriteLine($"Total de voto Lula = {total_Lula}");
-            Console.WriteLine($"Total de voto branco = {total_brancos}");
-            Console.WriteLine($"Total de voto nulos = {total_nulos}");
-            Console.WriteLine($"Total de voto invalidos = {total_invalidos}");
-            Console.WriteLine("");
-
-            if (total_Bolsonaro > total_Lula) {
-
-                Console.WriteLine("Bolsonaro vencendor");
-
-            }else if (total_Lula > total_Bolsonaro) {
-
-                Console.WriteLine("Lula vencendor");
-
-            }
-            else {
-
-                Console.WriteLine("Empate Segundo turno!!!");
-            }
-
+            
+            
 
 
 
@@ -94,3 +235,5 @@ namespace Caixa_Classes {
     
 
 }
+
+// usain.System usain system.Globalization namespace caixa de  classes internal class progran static void main (string[] args)
