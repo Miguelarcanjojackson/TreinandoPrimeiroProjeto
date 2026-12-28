@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Globalization;
 
 
@@ -9,207 +10,75 @@ namespace Caixa_Classes {
 
         static void Main(string[] args) { // ponto de entrada
 
+            int solicitacao_aprovada = 0;
+            int solicitacao_recusada = 0;
 
-            for (int i = 1; i <= 10; i++) {
+            for (int i = 1; i <=20; i++) {
 
-                Console.Write("Digite o tipo do veiculo = ");
-                String tipo_do_veiculo = Console.ReadLine().ToLower(); // vai pegar e transformar em menor
+                Console.Write("Digite sua idade = ");
+                int idade = int.Parse(Console.ReadLine());
                 Console.WriteLine("");
 
-                Console.Write("Digite a quantidade de horas estacionadas = ");
-                int horas_estacionadas = int.Parse(Console.ReadLine());
+                Console.Write("Digite o Salario Mensal = ");
+                double salario_mensal = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
                 Console.WriteLine("");
 
-                Console.Write("Voçe é mensalista  S ou N ? = ");
-                String r_do_usuario = Console.ReadLine().ToLower(); // vai pegar e transformar em menor
+                Console.Write("Digite o valor Solicitado emprestimo = ");
+                double valor_solicitado = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
                 Console.WriteLine("");
 
+                Console.Write("Possui dividas? = ");
+                String dividas = Console.ReadLine();
+                Console.WriteLine("");
 
-                if(tipo_do_veiculo.Equals("moto")) {
+                if (idade >=18) {
 
-                    if (r_do_usuario.Equals("s")) {
+                    if (salario_mensal >= 2000.0) {
 
-                        if (horas_estacionadas >= 8) {
+                        if (valor_solicitado > salario_mensal * 10) {
 
-
-                            double valor_total = 3 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.3);
-
-                            Console.WriteLine($"Valor total a pagar moto com 30 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-
-
-
+                            Console.WriteLine("Valor solicitado não pode ultrapassar 10 vezes o salario !!");
+                            solicitacao_recusada++;
 
                         }
                         else {
 
-                            double valor_total = 3 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.2);
+                            if (dividas.Equals("s")) {
 
-                            Console.WriteLine($"Valor total a pagar moto com 20 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
+                                Console.WriteLine("Clientes com dividas não pode receber aprovação");
+                                solicitacao_recusada++;
+                            }
+                            else {
 
-
-
+                                solicitacao_aprovada++;
+                            }
                         }
-
 
                     }
                     else {
 
-                        if(horas_estacionadas >= 8) {
-
-                            double valor_total = 3 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.1);
-
-
-                            Console.WriteLine($"Valor total a pagar moto com 10 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-                        }
-                        else {
-
-                            double valor_total = 3 * horas_estacionadas;
-                            Console.WriteLine($"Valor total a pagar moto com 0 % de desconto é = {valor_total.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-                        }
+                        Console.WriteLine("Salario abaixo do esperado 2000R$");
+                        solicitacao_recusada++;
                     }
 
                 }
+                else {
 
-                if (tipo_do_veiculo.Equals("carro")) {
-
-                    if (r_do_usuario.Equals("s")) {
-
-                        if (horas_estacionadas >= 8) {
-
-
-                            double valor_total = 5 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.3);
-
-                            Console.WriteLine($"Valor total a pagar carro com 30 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-
-
-
-
-                        }
-                        else {
-
-                            double valor_total = 5 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.2);
-
-                            Console.WriteLine($"Valor total a pagar carro é  com 20 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-                        }
-
-
-                    }
-                    else {
-
-                        if (horas_estacionadas >= 8) {
-
-                            double valor_total = 5 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.1);
-
-
-                            Console.WriteLine($"Valor total a pagar  carro com 10 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-                        }
-                        else {
-
-                            double valor_total = 5 * horas_estacionadas;
-                            Console.WriteLine($"Valor total a pagar com 0 % de desconto é = {valor_total.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-                        }
-                    }
+                    Console.WriteLine("Menor de idade não pode solicitar emprestimo!!!");
+                    solicitacao_recusada++;
 
                 }
+                
 
-                if (tipo_do_veiculo.Equals("caminhao")) {
-
-                    if (r_do_usuario.Equals("s")) {
-
-                        if (horas_estacionadas >= 8) {
-
-
-                            double valor_total = 10 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.3);
-
-                            Console.WriteLine($"Valor total a pagar caminhao com 30 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-
-
-
-
-                        }
-                        else {
-
-                            double valor_total = 10 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.2);
-
-                            Console.WriteLine($"Valor total a pagar caminhao é  com 20 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-                        }
-
-
-                    }
-                    else {
-
-                        if (horas_estacionadas >= 8) {
-
-                            double valor_total = 10 * horas_estacionadas;
-                            double valor_final = valor_total - (valor_total * 0.1);
-
-
-                            Console.WriteLine($"Valor total a pagar  caminhao com 10 % de desconto é = {valor_final.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-
-                        }
-                        else {
-
-                            double valor_total = 10 * horas_estacionadas;
-                            Console.WriteLine($"Valor total a pagar com 0 % de desconto é = {valor_total.ToString("F2")}");
-                            Console.WriteLine("");
-
-
-                        }
-                    }
-
-                }
-
-
-
+                          
             }
-            
-            
+
+
+            Console.WriteLine($"A quantidade de solicitações aprovadas foi {solicitacao_aprovada} aprovadas ");
+            Console.WriteLine($"A quantidade de solicitações recusadas foi {solicitacao_recusada} recusadas ");
+
+
+
 
 
 
