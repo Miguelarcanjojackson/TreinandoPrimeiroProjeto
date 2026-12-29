@@ -10,61 +10,56 @@ namespace Caixa_Classes {
 
         static void Main(string[] args) { // ponto de entrada
 
-            int pontuacao_jogador_1 = 0;
-            int pontuacao_jogador_2 = 0;
+            int quantidade_aprovados = 0;
+            int quantidade_reprovados = 0;
+            int quantidade_estudantes_exame = 0;
 
 
-            for (int i = 1; i <= 10; i++) {
+            for (int i = 1; i <=5; i++) {
 
-                Console.Write($"Jogador 1 Digite numero {i} = ");
-                int resposta_jogador_1 = int.Parse( Console.ReadLine() );
+                Console.WriteLine("Digite a nota 1 = ");
+                double nota_1 = double.Parse(Console.ReadLine());
+                Console.WriteLine("");
+
+                Console.WriteLine("Digite a nota 2 = ");
+                double nota_2 = double.Parse(Console.ReadLine());
+                Console.WriteLine("");
+
+                Console.WriteLine("Digite a nota 3 = ");
+                double nota_3 = double.Parse(Console.ReadLine());
                 Console.WriteLine("");
 
 
-                Console.Write($"Jogador 2 Digite numero {i} = ");
-                int respostas_jogador_2 = int.Parse( Console.ReadLine() );
-                Console.WriteLine("");
+                double media = (nota_1 + nota_2 + nota_3) / 3;
 
 
-                if(resposta_jogador_1 > respostas_jogador_2) {
+                if (media >= 7.0) {
 
-                    pontuacao_jogador_1++;
-
-                    Console.WriteLine("Jogador 1 venceu essa rodada!");
+                    Console.WriteLine("Aprovado!!");
+                    quantidade_aprovados++;
                     Console.WriteLine("");
 
-                }else if (respostas_jogador_2 > resposta_jogador_1) {
+                }else if (media >= 5 && media <= 6.9) {
 
-                    pontuacao_jogador_2++;
-
-                    Console.WriteLine("Jogador 2 venceu essa rodada!!");
+                    Console.WriteLine("Recuperação!!!");
+                    quantidade_estudantes_exame++;
                     Console.WriteLine("");
+
 
                 }
                 else {
-
-                    Console.WriteLine("Rodada deu Empate");
+                    Console.WriteLine("Reprovado!!");
+                    quantidade_reprovados++;
                     Console.WriteLine("");
                 }
+
+                
                             
             }
 
-            Console.WriteLine("Jogo encerrado!!!");
-
-            if (pontuacao_jogador_1 > pontuacao_jogador_2) {
-
-                Console.WriteLine("Jogador 1 venceu o jogo!!!");
-
-            }else if (pontuacao_jogador_2 > pontuacao_jogador_1) {
-
-                Console.WriteLine("Jogador 2  venceu o jogo!!!");
-
-            }
-            else {
-                Console.WriteLine("O jogo deu empate!!!");
-            }
-            
-            
+            Console.WriteLine($"A quantidade de alunos que passaram foi de {quantidade_aprovados}");
+            Console.WriteLine($"A quantidade de alunos que foi para recuperação foi de {quantidade_estudantes_exame}");
+            Console.WriteLine($"A quantidade de alunos que foi para reprovação foi de {quantidade_reprovados}");
 
 
 
