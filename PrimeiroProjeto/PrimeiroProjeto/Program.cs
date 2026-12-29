@@ -10,72 +10,61 @@ namespace Caixa_Classes {
 
         static void Main(string[] args) { // ponto de entrada
 
-            int solicitacao_aprovada = 0;
-            int solicitacao_recusada = 0;
+            int pontuacao_jogador_1 = 0;
+            int pontuacao_jogador_2 = 0;
 
-            for (int i = 1; i <=20; i++) {
 
-                Console.Write("Digite sua idade = ");
-                int idade = int.Parse(Console.ReadLine());
+            for (int i = 1; i <= 10; i++) {
+
+                Console.Write($"Jogador 1 Digite numero {i} = ");
+                int resposta_jogador_1 = int.Parse( Console.ReadLine() );
                 Console.WriteLine("");
 
-                Console.Write("Digite o Salario Mensal = ");
-                double salario_mensal = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+
+                Console.Write($"Jogador 2 Digite numero {i} = ");
+                int respostas_jogador_2 = int.Parse( Console.ReadLine() );
                 Console.WriteLine("");
 
-                Console.Write("Digite o valor Solicitado emprestimo = ");
-                double valor_solicitado = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
-                Console.WriteLine("");
 
-                Console.Write("Possui dividas? = ");
-                String dividas = Console.ReadLine();
-                Console.WriteLine("");
+                if(resposta_jogador_1 > respostas_jogador_2) {
 
-                if (idade >=18) {
+                    pontuacao_jogador_1++;
 
-                    if (salario_mensal >= 2000.0) {
+                    Console.WriteLine("Jogador 1 venceu essa rodada!");
+                    Console.WriteLine("");
 
-                        if (valor_solicitado > salario_mensal * 10) {
+                }else if (respostas_jogador_2 > resposta_jogador_1) {
 
-                            Console.WriteLine("Valor solicitado não pode ultrapassar 10 vezes o salario !!");
-                            solicitacao_recusada++;
+                    pontuacao_jogador_2++;
 
-                        }
-                        else {
-
-                            if (dividas.Equals("s")) {
-
-                                Console.WriteLine("Clientes com dividas não pode receber aprovação");
-                                solicitacao_recusada++;
-                            }
-                            else {
-
-                                solicitacao_aprovada++;
-                            }
-                        }
-
-                    }
-                    else {
-
-                        Console.WriteLine("Salario abaixo do esperado 2000R$");
-                        solicitacao_recusada++;
-                    }
+                    Console.WriteLine("Jogador 2 venceu essa rodada!!");
+                    Console.WriteLine("");
 
                 }
                 else {
 
-                    Console.WriteLine("Menor de idade não pode solicitar emprestimo!!!");
-                    solicitacao_recusada++;
-
+                    Console.WriteLine("Rodada deu Empate");
+                    Console.WriteLine("");
                 }
-                
-
-                          
+                            
             }
 
+            Console.WriteLine("Jogo encerrado!!!");
 
-            Console.WriteLine($"A quantidade de solicitações aprovadas foi {solicitacao_aprovada} aprovadas ");
-            Console.WriteLine($"A quantidade de solicitações recusadas foi {solicitacao_recusada} recusadas ");
+            if (pontuacao_jogador_1 > pontuacao_jogador_2) {
+
+                Console.WriteLine("Jogador 1 venceu o jogo!!!");
+
+            }else if (pontuacao_jogador_2 > pontuacao_jogador_1) {
+
+                Console.WriteLine("Jogador 2  venceu o jogo!!!");
+
+            }
+            else {
+                Console.WriteLine("O jogo deu empate!!!");
+            }
+            
+            
 
 
 
