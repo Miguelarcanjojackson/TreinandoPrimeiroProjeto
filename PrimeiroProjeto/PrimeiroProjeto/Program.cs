@@ -10,57 +10,56 @@ namespace Caixa_Classes {
 
         static void Main(string[] args) { // ponto de entrada
 
-            int quantidade_aprovados = 0;
-            int quantidade_reprovados = 0;
-            int quantidade_estudantes_exame = 0;
 
 
-            for (int i = 1; i <=5; i++) {
+            while (true) {
 
-                Console.WriteLine("Digite a nota 1 = ");
-                double nota_1 = double.Parse(Console.ReadLine());
+                Console.Write("Crie seu login = ");
+                string login_do_usuario = Console.ReadLine();
+                Console.WriteLine("Login criado com sucesso !!!");
                 Console.WriteLine("");
 
-                Console.WriteLine("Digite a nota 2 = ");
-                double nota_2 = double.Parse(Console.ReadLine());
+                Console.Write("Crie sua senha = ");
+                int senha_do_usuario = int.Parse(Console.ReadLine());
+                Console.WriteLine("Senha criada com sucesso !!!");
+
                 Console.WriteLine("");
 
-                Console.WriteLine("Digite a nota 3 = ");
-                double nota_3 = double.Parse(Console.ReadLine());
+                Console.WriteLine("========= APLICATIVO =========");
+                Console.WriteLine("");
+
+                Console.Write("Digite seu login Cadastrado = ");
+                string login_cadastrado_usuario = Console.ReadLine();
+                Console.WriteLine("");
+
+                Console.Write("Digite sua senha cadastrada = ");
+                int senha_cadastrada_usuario = int.Parse(Console.ReadLine());
                 Console.WriteLine("");
 
 
-                double media = (nota_1 + nota_2 + nota_3) / 3;
+                if(login_cadastrado_usuario == login_do_usuario && senha_do_usuario == senha_cadastrada_usuario) {
 
-
-                if (media >= 7.0) {
-
-                    Console.WriteLine("Aprovado!!");
-                    quantidade_aprovados++;
                     Console.WriteLine("");
-
-                }else if (media >= 5 && media <= 6.9) {
-
-                    Console.WriteLine("Recuperação!!!");
-                    quantidade_estudantes_exame++;
+                    Console.WriteLine("Login feito !!!");
+                    Console.WriteLine("Acesso permitido");
                     Console.WriteLine("");
-
+                    break;
 
                 }
                 else {
-                    Console.WriteLine("Reprovado!!");
-                    quantidade_reprovados++;
-                    Console.WriteLine("");
+
+                    Console.WriteLine("Acesso negado login incorreto tente novamente!!!");
+                    continue;
                 }
 
-                
-                            
+             
+
+              
+
+
+
+                         
             }
-
-            Console.WriteLine($"A quantidade de alunos que passaram foi de {quantidade_aprovados}");
-            Console.WriteLine($"A quantidade de alunos que foi para recuperação foi de {quantidade_estudantes_exame}");
-            Console.WriteLine($"A quantidade de alunos que foi para reprovação foi de {quantidade_reprovados}");
-
 
 
 
